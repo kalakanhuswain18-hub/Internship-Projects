@@ -5,7 +5,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
 
-DATA_PATH = Path(__file__).resolve().parent / "dataset" / "houses.csv"
+DATA_PATH = Path(__file__).resolve().parent / "dataset" / "house_price_dataset.csv"
 
 
 def load_or_create_dataset(path: Path) -> pd.DataFrame:
@@ -28,8 +28,8 @@ def main():
     print("\n--- First 10 rows ---")
     print(df.head(10))
 
-    X = df[["area_sqft"]]
-    y = df["price"]
+    X = df[["Area_sqft"]]
+    y = df["Price_lakhs"]
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42
@@ -46,8 +46,12 @@ def main():
     print(f"MAE: {mae:,.2f}")
 
     user_area = float(input("\nHouse area (sq ft) enter karo: "))
-    predicted_price = model.predict(pd.DataFrame({"area_sqft": [user_area]}))[0]
-    print(f"Predicted Price for {user_area} sq ft: ₹{predicted_price:,.2f}")
+
+    predicted_price = model.predict(
+    pd.DataFrame({"Area_sqft": [user_area]})
+    )[0]
+
+    print(f"Predicted House Price: ₹{predicted_price:.2f} Lakhs")
 
 
 if __name__ == "__main__":
